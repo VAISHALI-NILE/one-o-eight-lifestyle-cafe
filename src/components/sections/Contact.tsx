@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   MapPin,
@@ -11,6 +11,30 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { BUSINESS_INFO } from "@/lib/constants";
+
+const GUEST_OPTIONS = [
+  { value: "1", label: "1 Person" },
+  { value: "2", label: "2 People" },
+  { value: "4", label: "4 People" },
+  { value: "6+", label: "6+ People" },
+];
+
+function formatDate(value: string) {
+  const [y, m, d] = value.split("-").map(Number);
+  if (!y || !m || !d) return value;
+  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function todayISO() {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
 
 interface FormState {
   name: string;
@@ -26,9 +50,12 @@ export function Contact() {
     date: "",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  // Set on the client only: the page is statically prerendered, so a build-time
+  // date would be stale and cause a hydration mismatch.
+  const [minDate, setMinDate] = useState<string>();
+  useEffect(() => setMinDate(todayISO()), []);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -38,12 +65,30 @@ export function Contact() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // There is no reservation backend: the request is handed to the cafe's
+  // WhatsApp with the details pre-filled, and the guest sends it from there.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
-    // Simulate async submission
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("success");
+    const guestsLabel = GUEST_OPTIONS.find((o) => o.value === form.guests)?.label;
+    const lines = [
+      "Hello One O Eight, I'd like to reserve a table.",
+      "",
+      `Name: ${form.name.trim()}`,
+      `Guests: ${guestsLabel ?? form.guests}`,
+      `Preferred date: ${formatDate(form.date)}`,
+    ];
+    if (form.message.trim()) lines.push(`Message: ${form.message.trim()}`);
+    const url = `https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    setWhatsappUrl(url);
+    // Must run synchronously inside the submit handler so it isn't blocked
+    // as a popup. Fall back to same-tab navigation if it is.
+    const win = window.open(url, "_blank");
+    if (win) {
+      win.opener = null;
+    } else {
+      window.location.href = url;
+    }
+    setStatus("sent");
   };
 
   return (
@@ -68,7 +113,7 @@ export function Contact() {
               </div>
             </FadeIn>
 
-            {status === "success" ? (
+            {status === "sent" ? (
               <FadeIn>
                 <div className="py-12 text-center space-y-4">
                   <div className="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mx-auto">
@@ -87,11 +132,30 @@ export function Contact() {
                     </svg>
                   </div>
                   <h3 className="font-bodoni text-2xl">
-                    Reservation Request Sent
+                    Almost There
                   </h3>
-                  <p className="font-work text-on-surface-variant text-sm">
-                    We&apos;ll confirm your table within 2 hours. See you soon.
+                  <p className="font-work text-on-surface-variant text-sm max-w-sm mx-auto">
+                    We&apos;ve opened WhatsApp with your reservation details.
+                    Tap send to share them with us and we&apos;ll confirm your
+                    table there.
                   </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block py-2 font-work text-[11px] font-semibold tracking-[0.15em] uppercase border-b border-primary text-primary"
+                    >
+                      Open WhatsApp Again
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="py-2 font-work text-[11px] font-semibold tracking-[0.15em] uppercase text-on-surface-variant hover:text-primary transition-colors"
+                    >
+                      Edit Details
+                    </button>
+                  </div>
                 </div>
               </FadeIn>
             ) : (
@@ -130,10 +194,11 @@ export function Contact() {
                         onChange={handleChange}
                         className="w-full bg-surface-container border-0 border-b border-outline/30 focus:border-primary focus:ring-0 outline-none transition-colors py-3 font-work text-sm"
                       >
-                        <option value="1">1 Person</option>
-                        <option value="2">2 People</option>
-                        <option value="4">4 People</option>
-                        <option value="6+">6+ People</option>
+                        {GUEST_OPTIONS.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -151,6 +216,8 @@ export function Contact() {
                       type="date"
                       value={form.date}
                       onChange={handleChange}
+                      min={minDate}
+                      required
                       className="w-full bg-surface-container border-0 border-b border-outline/30 focus:border-primary focus:ring-0 outline-none transition-colors py-3 font-work text-sm"
                     />
                   </div>
@@ -175,12 +242,9 @@ export function Contact() {
 
                   <button
                     type="submit"
-                    disabled={status === "submitting"}
                     className="w-full bg-primary text-on-primary py-5 font-work text-[11px] font-semibold tracking-[0.15em] uppercase hover:bg-on-surface-variant transition-colors active:scale-[0.98] disabled:opacity-60"
                   >
-                    {status === "submitting"
-                      ? "Confirming..."
-                      : "Confirm Availability"}
+                    Request via WhatsApp
                   </button>
                 </form>
               </FadeIn>
@@ -190,7 +254,7 @@ export function Contact() {
             <FadeIn delay={0.2}>
               <div className="flex flex-wrap gap-5 pt-8 border-t border-outline-variant/30">
                 <a
-                  href="https://wa.me/917071081080"
+                  href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 group"

@@ -518,6 +518,8 @@ export const BUSINESS_INFO = {
   hours: "Daily: 8:00 AM – 9:30 PM",
   kitchenCloses: "Kitchen closes at 9:30",
   phone: "070710 81080",
+  // International format without "+" or leading 0, as wa.me requires
+  whatsapp: "917071081080",
   email: "hello@oneoheight.com",
   instagram: "https://www.instagram.com/oneoeightcafe",
 };
