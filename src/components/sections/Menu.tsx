@@ -38,7 +38,7 @@ export function Menu() {
 
         {/* Filter Tabs */}
         <div
-          className="flex overflow-x-auto gap-8 pb-6 mb-14 border-b border-outline-variant/30 hide-scrollbar"
+          className="flex overflow-x-auto gap-8 -mt-3 pb-6 mb-14 border-b border-outline-variant/30 hide-scrollbar"
           role="tablist"
           aria-label="Menu categories"
         >
@@ -51,7 +51,7 @@ export function Menu() {
                 aria-selected={isActive}
                 aria-controls={`menu-panel-${tab.value}`}
                 onClick={() => handleCategoryChange(tab.value)}
-                className={`whitespace-nowrap font-work text-[11px] font-semibold tracking-[0.12em] uppercase pb-2 transition-all duration-200 shrink-0 ${
+                className={`whitespace-nowrap font-work text-[11px] font-semibold tracking-[0.12em] uppercase pt-3 pb-2 transition-all duration-200 shrink-0 ${
                   isActive
                     ? "text-primary border-b-2 border-primary"
                     : "text-on-surface-variant hover:text-primary"

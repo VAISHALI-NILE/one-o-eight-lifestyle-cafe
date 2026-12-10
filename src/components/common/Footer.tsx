@@ -59,14 +59,14 @@ export function Footer() {
                 href={BUSINESS_INFO.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 border border-outline-variant/30 text-primary hover:bg-secondary-container transition-colors"
+                className="p-3 border border-outline-variant/30 text-primary hover:bg-secondary-container transition-colors"
                 aria-label="One O Eight on Instagram"
               >
                 <Instagram size={16} />
               </a>
               <a
                 href={`mailto:${BUSINESS_INFO.email}`}
-                className="p-2.5 border border-outline-variant/30 text-primary hover:bg-secondary-container transition-colors"
+                className="p-3 border border-outline-variant/30 text-primary hover:bg-secondary-container transition-colors"
                 aria-label="Email One O Eight"
               >
                 <Mail size={16} />
@@ -81,12 +81,12 @@ export function Footer() {
                 <h3 className="font-work text-[11px] font-semibold text-primary uppercase tracking-[0.2em]">
                   {section}
                 </h3>
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col gap-1">
                   {links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="font-work text-sm text-on-surface-variant hover:text-primary transition-colors"
+                        className="inline-block py-1 font-work text-sm text-on-surface-variant hover:text-primary transition-colors"
                       >
                         {link.label}
                       </Link>

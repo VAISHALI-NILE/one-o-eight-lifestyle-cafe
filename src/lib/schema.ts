@@ -1,4 +1,5 @@
 import { BUSINESS_INFO } from "./constants";
+import { SITE_URL } from "./seo";
 
 export function getLocalBusinessSchema() {
   return {
@@ -7,21 +8,17 @@ export function getLocalBusinessSchema() {
     name: BUSINESS_INFO.name,
     description:
       "A curated sanctuary cafe offering artisan coffee, nourishing cuisine, and a premium workspace environment in Koregaon Park, Pune.",
-    url: "https://oneoheight.com",
+    url: SITE_URL,
     telephone: BUSINESS_INFO.phone,
     email: BUSINESS_INFO.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "108 Serenity Lane",
-      addressLocality: "London",
-      addressRegion: "South Kensington",
-      postalCode: "SW7 2AS",
-      addressCountry: "GB",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 51.4977,
-      longitude: -0.1745,
+      streetAddress:
+        "Pingale Farms, S Main Rd, behind Blossom Boulevard, Ashok Chakra Society, Iricen Railway Colony, Koregaon Park",
+      addressLocality: "Pune",
+      addressRegion: "Maharashtra",
+      postalCode: "411001",
+      addressCountry: "IN",
     },
     openingHoursSpecification: [
       {
@@ -35,15 +32,15 @@ export function getLocalBusinessSchema() {
           "Saturday",
           "Sunday",
         ],
-        opens: "07:00",
-        closes: "21:00",
+        opens: "08:00",
+        closes: "21:30",
       },
     ],
-    servesCuisine: ["Italian", "British", "International"],
-    priceRange: "££",
-    hasMap: "https://maps.google.com/?q=South+Kensington+London",
-    image: "https://oneoheight.com/og-image.jpg",
-    sameAs: ["https://instagram.com/oneoheight"],
+    servesCuisine: ["Italian", "International"],
+    priceRange: "₹₹",
+    hasMap: "https://www.google.com/maps?q=Pingale+Farms,+Koregaon+Park,+Pune",
+    image: `${SITE_URL}/opengraph-image.jpg`,
+    sameAs: [BUSINESS_INFO.instagram],
   };
 }
 
@@ -52,8 +49,8 @@ export function getOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: BUSINESS_INFO.name,
-    url: "https://oneoheight.com",
-    logo: "https://oneoheight.com/logo.png",
+    url: SITE_URL,
+    logo: `${SITE_URL}/apple-icon.png`,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: BUSINESS_INFO.phone,
