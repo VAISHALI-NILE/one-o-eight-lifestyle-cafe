@@ -25,9 +25,9 @@ export function Wellness() {
     >
       <div className="px-6 md:px-16 max-w-[1280px] mx-auto">
         {/* Focus Studio */}
-        <div className="flex flex-col md:flex-row items-center gap-16 md:gap-24 mb-24">
+        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 mb-24">
           {/* Video / Image */}
-          <FadeIn className="w-full md:w-1/2" direction="right">
+          <FadeIn className="w-full lg:w-1/2" direction="right">
             <div className="aspect-video bg-white/5 relative overflow-hidden">
               <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfU7KqYG2zjQ_8J2q2bkOg8TDZRkOlfyLRsMN3W4OAGNDO_VZs-sSzT3Q2v_Sc86xvZEzXpLCGBcVlTe4NdVElrvO9VzpKn69y459VgN45lFT7GmSj2xMbogPQtke_TM87RgRFO2b6H306TFtACpxvdyX-1BoytYqs_hwVrqTxCMwoMsVnEgdrO_Pdv04CegCQ3ZCLLIVPr089wfofQbV1lQ-83RDGxXsUX9oTV3Jq0-GZq-bVSvnfp4vEQxf-_5cey5kTTFUnMQcS"
@@ -35,7 +35,7 @@ export function Wellness() {
                 fill
                 quality={80}
                 className="object-cover opacity-60"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
               {/* Play Button */}
               <button
@@ -57,7 +57,7 @@ export function Wellness() {
           </FadeIn>
 
           {/* Content */}
-          <div className="w-full md:w-1/2 space-y-8">
+          <div className="w-full lg:w-1/2 space-y-8">
             <FadeIn delay={0.1}>
               <span className="font-work text-[11px] font-semibold text-on-primary-container tracking-[0.2em] uppercase">
                 The Focus Studio

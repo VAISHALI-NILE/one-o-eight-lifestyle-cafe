@@ -1,54 +1,55 @@
 import type { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://oneoheight.com";
+// Production URL. Override with NEXT_PUBLIC_BASE_URL in Vercel when a
+// custom domain is connected.
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  "https://one-o-eight-lifestyle-cafe.vercel.app"
+).replace(/\/$/, "");
 
+const SITE_TITLE = "One O Eight Lifestyle Cafe | Koregaon Park, Pune";
+const SITE_DESCRIPTION =
+  "One O Eight is a curated sanctuary cafe in Koregaon Park, Pune. Experience slow mornings, nourishing cuisine, artisan coffee, and architectural beauty. Reserve your table today.";
+
+// Favicon, Apple touch icon and Open Graph / Twitter images are provided via
+// Next.js file conventions in src/app (favicon.ico, icon.svg, apple-icon.png,
+// opengraph-image.jpg, twitter-image.jpg, manifest.ts).
 export const siteMetadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "One O Eight | Lifestyle Cafe & Sanctuary — London",
-    template: "%s | One O Eight",
+    default: SITE_TITLE,
+    template: "%s | One O Eight Lifestyle Cafe",
   },
-  description:
-    "One O Eight is a curated sanctuary cafe in Koregaon Park, Pune. Experience slow mornings, nourishing cuisine, artisan coffee, and architectural beauty. Reserve your table today.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "one o eight cafe",
-    "lifestyle cafe london",
-    "sanctuary cafe south kensington",
-    "artisan coffee london",
-    "brunch london",
-    "quiet cafe london",
-    "remote work cafe london",
-    "luxury cafe london",
-    "sourdough pizza london",
-    "organic food cafe",
+    "one o eight lifestyle cafe",
+    "cafe koregaon park",
+    "lifestyle cafe pune",
+    "koregaon park cafe",
+    "artisan coffee pune",
+    "brunch koregaon park",
+    "quiet cafe pune",
+    "work friendly cafe pune",
+    "sourdough pizza pune",
   ],
   authors: [{ name: "One O Eight" }],
   creator: "One O Eight",
   publisher: "One O Eight",
   openGraph: {
     type: "website",
-    locale: "en_GB",
-    url: BASE_URL,
-    siteName: "One O Eight",
-    title: "One O Eight | Lifestyle Cafe & Sanctuary — London",
+    locale: "en_IN",
+    url: "/",
+    siteName: "One O Eight Lifestyle Cafe",
+    title: SITE_TITLE,
     description:
-      "A curated environment for intentionality, nourishment, and architectural beauty in Koregaon Park, Pune.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "One O Eight Lifestyle Cafe interior",
-      },
-    ],
+      "A curated sanctuary for calm mornings and meaningful conversations — artisan coffee, nourishing food and a calm workspace in Koregaon Park, Pune.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "One O Eight | Lifestyle Cafe & Sanctuary",
+    title: SITE_TITLE,
     description:
       "A curated sanctuary for calm mornings and meaningful conversations. Koregaon Park, Pune.",
-    images: ["/og-image.jpg"],
-    creator: "@oneoheight",
   },
   robots: {
     index: true,
@@ -62,12 +63,6 @@ export const siteMetadata: Metadata = {
     },
   },
   alternates: {
-    canonical: BASE_URL,
+    canonical: "/",
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
-  },
-  manifest: "/site.webmanifest",
 };

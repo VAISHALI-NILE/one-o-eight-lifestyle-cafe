@@ -27,6 +27,7 @@ export function Testimonials() {
           {doubled.map((testimonial, index) => (
             <figure
               key={`${testimonial.id}-${index}`}
+              aria-hidden={index >= TESTIMONIALS.length ? true : undefined}
               className="flex-shrink-0 w-[340px] md:w-[420px] bg-surface-container-low p-8 md:p-10 border border-outline-variant/20"
             >
               <blockquote>

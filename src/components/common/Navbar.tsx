@@ -111,7 +111,7 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className={`lg:hidden p-2 transition-colors ${
+              className={`lg:hidden p-3 -mr-1 transition-colors ${
                 isScrolled ? "text-primary" : "text-white"
               }`}
               aria-label={isMobileOpen ? "Close menu" : "Open menu"}

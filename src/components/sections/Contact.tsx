@@ -53,7 +53,7 @@ export function Contact() {
       aria-label="Visit and reservation"
     >
       <div className="px-6 md:px-16 max-w-[1280px] mx-auto relative z-10">
-        <div className="bg-white p-8 md:p-16 lg:p-20 shadow-2xl flex flex-col lg:flex-row gap-16">
+        <div className="bg-white p-6 sm:p-8 md:p-16 lg:p-20 shadow-2xl flex flex-col lg:flex-row gap-16">
           {/* Form */}
           <div className="w-full lg:w-1/2 space-y-10">
             <FadeIn>
@@ -96,7 +96,7 @@ export function Contact() {
               </FadeIn>
             ) : (
               <FadeIn delay={0.1}>
-                <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2">
                       <label
@@ -190,7 +190,7 @@ export function Contact() {
             <FadeIn delay={0.2}>
               <div className="flex flex-wrap gap-5 pt-8 border-t border-outline-variant/30">
                 <a
-                  href="https://wa.me/07071081080"
+                  href="https://wa.me/917071081080"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 group"
@@ -205,6 +205,8 @@ export function Contact() {
                 </a>
                 <a
                   href="https://www.zomato.com/pune/one-o-eight-cafe-koregaon-park"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 group"
                   aria-label="Order on Zomato"
                 >
@@ -217,6 +219,8 @@ export function Contact() {
                 </a>
                 <a
                   href="https://www.swiggy.com/restaurants/one-o-eight-cafe-koregaon-park-kalyani-nagar-29143/dineout"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 group"
                   aria-label="Order on Swiggy"
                 >
@@ -251,7 +255,7 @@ export function Contact() {
                 <div className="absolute inset-0 bg-black/10 pointer-events-none" />
 
                 {/* Floating card */}
-                <div className="absolute left-6 bottom-6 bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-4 max-w-[280px]">
+                <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-4 max-w-[calc(100%-2rem)] sm:max-w-[280px]">
                   <div className="flex items-start gap-3">
                     <div className="mt-1">
                       <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
@@ -274,7 +278,7 @@ export function Contact() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <div className="grid grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
                 <address className="space-y-3 not-italic">
                   <h3 className="font-work text-[10px] font-semibold text-secondary uppercase tracking-[0.15em] border-b border-outline-variant/30 pb-2 flex items-center gap-2">
                     <MapPin size={12} />

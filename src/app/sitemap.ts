@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://oneoheight.com";
+  const baseUrl = SITE_URL;
 
   return [
     {

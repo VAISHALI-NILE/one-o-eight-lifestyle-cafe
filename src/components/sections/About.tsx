@@ -9,9 +9,9 @@ export function About() {
       className="py-28 md:py-36 px-6 md:px-16 max-w-[1280px] mx-auto overflow-hidden"
       aria-label="About One O Eight"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
         {/* Text Column */}
-        <div className="md:col-span-5 order-2 md:order-1">
+        <div className="lg:col-span-5 order-2 lg:order-1">
           <FadeIn delay={0.1}>
             <span className="font-work text-[11px] font-semibold text-secondary mb-6 block uppercase tracking-[0.2em]">
               Our Philosophy
@@ -45,7 +45,7 @@ export function About() {
         </div>
 
         {/* Image Column */}
-        <div className="md:col-span-7 order-1 md:order-2 relative">
+        <div className="lg:col-span-7 order-1 lg:order-2 relative">
           <FadeIn delay={0.1} direction="left">
             <div className="aspect-[4/5] overflow-hidden img-hover-zoom relative">
               <Image
@@ -54,14 +54,14 @@ export function About() {
                 fill
                 quality={85}
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 58vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
               />
             </div>
           </FadeIn>
 
           {/* Pull Quote */}
           <FadeIn delay={0.5} direction="right">
-            <div className="hidden md:block absolute -bottom-10 -left-10 w-64 bg-surface-container-low p-8 shadow-xl border border-outline-variant/10">
+            <div className="hidden lg:block absolute -bottom-10 -left-10 w-64 bg-surface-container-low p-8 shadow-xl border border-outline-variant/10">
               <p className="font-bodoni italic text-xl text-primary leading-snug">
                 &ldquo;Quiet is the new luxury.&rdquo;
               </p>
